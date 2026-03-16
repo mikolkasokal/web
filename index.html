@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Світ Аніме</title>
+<script src="info.js"></script>
+<style>
+    .container { max-width: 850px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; background: #fff; }
+    .js-box { border: 1px dashed #2c3e50; padding: 15px; margin: 15px 0; background: #f9f9f9; }
+    #selectedImage { border: 5px solid #2c3e50; margin-top: 10px; }
+    .media-section { background: #e8f4f8; border: 2px solid #3498db; border-radius: 10px; padding: 15px; text-align: center; }
+    video, audio { width: 100%; max-width: 400px; margin-top: 10px; border-radius: 5px; }
+</style>
+</head>
+
+<body bgcolor="#f0f8ff">
+
+<header bgcolor="#2c3e50" style="color: white; padding: 10px;">
+<h1 align="center"><font size="7" color="darkblue">🌸 Світ Аніме 🌸</font></h1>
+<p align="center"><i>Найпопулярніші аніме світу</i></p>
+</header>
+
+<div align="right" style="padding: 10px;">
+    <span>Мова / Language: </span>
+    <button onclick="window.location.href='index.html'">UA</button>
+    <button onclick="window.location.href='index_en.html'">EN</button>
+</div>
+
+<nav align="center">
+    <a href="index.html" onmouseover="this.style.color='red'" onmouseout="this.style.color='blue'">Головна</a> |
+    <a href="naruto.html" onmouseover="this.style.color='red'" onmouseout="this.style.color='blue'">Naruto</a> |
+    <a href="aot.html" onmouseover="this.style.color='red'" onmouseout="this.style.color='blue'">Attack on Titan</a> |
+    <a href="genres.html" onmouseover="this.style.color='red'" onmouseout="this.style.color='blue'">Жанри</a>
+</nav>
+
+<div class="container">
+    <div id="info-display" style="background: #fff9c4; padding: 10px; border-left: 5px solid #fbc02d;">
+        Завантаження цікавинки...
+    </div>
+
+    <p id="browser-info"></p>
+
+    <div class="js-box media-section">
+        <h3>🎵 Мультимедіа плеєр (AVI & MP3)</h3>
+        
+        <div style="margin-bottom: 20px;">
+            <p><b>Аудіо: Naruto Main Theme (MP3)</b></p>
+            <audio controls>
+                <source src="audio/naruto-main-theme.mp3" type="audio/mpeg">
+                Ваш браузер не підтримує аудіо елемент.
+            </audio>
+        </div>
+
+        <hr style="border: 0.5px solid #3498db; width: 50%;">
+
+        <div style="margin-top: 15px;">
+            <p><b>Відео: Anime Clip (AVI)</b></p>
+            <video controls>
+                <source src="video/vecteezy_cozy-night-with-a-cat-during-a-rainy-evening-in-a-bedroom_68105706.mp4" type="video/mp4">
+                Ваш браузер не може відтворити AVI напряму. 
+                <br><a href="video/anime.avi">Завантажити AVI файл для перегляду</a>
+            </video>
+        </div>
+    </div>
+
+    <div class="js-box">
+        <h3>🧮 Математичні операції (Пункт 2)</h3>
+        <button onclick="mathOperations()">Запустити обчислення</button>
+        <div id="math-output"></div>
+    </div>
+
+    <div align="center">
+        <h3>📸 Збільшення при наведенні (Пункт 3)</h3>
+        <img src="https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg" 
+             width="200" id="mainImg" onmouseover="this.width=350" onmouseout="this.width=200" style="transition: 0.3s;">
+    </div>
+
+    <div class="js-box">
+        <h3>🔘 Вибір персонажа (Пункт 4)</h3>
+        <form id="animeForm">
+            <input type="radio" name="anime" onclick="showImg('https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg', 200, 300)"> Naruto<br>
+            <input type="radio" name="anime" onclick="showImg('https://upload.wikimedia.org/wikipedia/en/7/7a/Shingeki_no_Kyojin_cover.jpg', 180, 260)"> Eren<br>
+            <input type="radio" name="anime" onclick="showImg('https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg', 220, 320)"> Light Yagami
+        </form>
+        <div id="imgResult" style="display:none; text-align:center;">
+            <img id="dynamicImg" src=""><br>
+            <button onclick="location.reload()">Повернутися назад</button>
+        </div>
+    </div>
+
+    <div class="js-box">
+        <h3>Перехід через Select (Пункт 6)</h3>
+        <select onchange="if(this.value) window.location.href=this.value">
+            <option value="">-- Оберіть сторінку --</option>
+            <option value="index.html">Головна</option>
+            <option value="contacts.html">Контакти</option>
+        </select>
+    </div>
+</div>
+
+<footer align="center">
+    <hr><p>© 2026 Світ Аніме</p>
+</footer>
+
+<script>
+window.onload = function() {
+    if(typeof showRandomInfo === "function") {
+        showRandomInfo('info-display'); 
+    }
+    document.getElementById('browser-info').innerHTML = "<b>Браузер:</b> " + navigator.userAgent;
+};
+
+function mathOperations() {
+    let a = 10, b = 5;
+    document.getElementById('math-output').innerHTML = "<p>Сума: " + (a+b) + "</p><p>Різниця: " + (a-b) + "</p>";
+    alert("Множення: " + (a*b) + "\nДілення: " + (a/b));
+}
+
+function showImg(src, w, h) {
+    document.getElementById('animeForm').style.display = 'none';
+    const res = document.getElementById('imgResult');
+    const img = document.getElementById('dynamicImg');
+    res.style.display = 'block';
+    img.src = src; img.width = w; img.height = h;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Anime Survey</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f0f8ff;
+}
+
+nav{
+text-align:center;
+margin:20px;
+}
+
+nav a{
+margin:10px;
+text-decoration:none;
+color:blue;
+font-weight:bold;
+}
+
+nav a:hover{
+color:red;
+}
+
+form{
+width:600px;
+margin:auto;
+padding:20px;
+border:1px solid gray;
+background:white;
+}
+
+textarea{
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 align="center">🌸 Anime World 🌸</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="naruto.html">Naruto</a>
+<a href="aot.html">Attack on Titan</a>
+<a href="deathnote.html">Death Note</a>
+<a href="survey.html">Survey</a>
+</nav>
+
+<h2 align="center">Форма опитування</h2>
+
+<form>
+
+<p>1. Яке аніме вам найбільше подобається?</p>
+
+<input type="radio" name="anime" value="Naruto"> Naruto<br>
+<input type="radio" name="anime" value="Attack on Titan"> Attack on Titan<br>
+<input type="radio" name="anime" value="Death Note"> Death Note<br>
+<input type="radio" name="anime" value="One Piece"> One Piece<br>
+
+<p>2. Які жанри ви любите?</p>
+
+<input type="checkbox" name="genre" value="Action"> Action<br>
+<input type="checkbox" name="genre" value="Adventure"> Adventure<br>
+<input type="checkbox" name="genre" value="Fantasy"> Fantasy<br>
+<input type="checkbox" name="genre" value="Drama"> Drama<br>
+<input type="checkbox" name="genre" value="Comedy"> Comedy<br>
+
+<p>3. Напишіть свою думку</p>
+
+<textarea id="t1" rows="2" placeholder="Улюблене аніме"></textarea><br><br>
+<textarea id="t2" rows="2" placeholder="Коли почали дивитися аніме"></textarea><br><br>
+<textarea id="t3" rows="2" placeholder="Улюблений персонаж"></textarea><br><br>
+<textarea id="t4" rows="2" placeholder="Чому вам подобається аніме"></textarea><br><br>
+<textarea id="t5" rows="2" placeholder="Ваші рекомендації"></textarea><br><br>
+
+<input type="button" value="Підтвердити" onclick="checkForm()">
+<input type="reset" value="Очистити">
+
+</form>
+
+<br>
+
+<h2 align="center">Форма повідомлення</h2>
+
+<form>
+
+<textarea id="resultText" rows="10" placeholder="Тут з'являться результати опитування"></textarea><br><br>
+
+<input type="button" value="Надіслати повідомлення" onclick="sendMail()">
+
+</form>
+
+<script>
+
+function checkForm(){
+
+let anime=document.querySelector('input[name="anime"]:checked');
+
+if(!anime){
+alert("Оберіть улюблене аніме!");
+return;
+}
+
+let genres=document.querySelectorAll('input[name="genre"]:checked');
+
+if(genres.length<1){
+alert("Оберіть хоча б один жанр!");
+return;
+}
+
+let t1=document.getElementById("t1").value;
+let t2=document.getElementById("t2").value;
+let t3=document.getElementById("t3").value;
+let t4=document.getElementById("t4").value;
+let t5=document.getElementById("t5").value;
+
+if(t1=="" || t2=="" || t3=="" || t4=="" || t5==""){
+alert("Заповніть всі текстові поля!");
+return;
+}
+
+let genresText="";
+
+genres.forEach(function(g){
+genresText+=g.value+", ";
+});
+
+let result=
+"Аніме: "+anime.value+"\n"+
+"Жанри: "+genresText+"\n\n"+
+"1. Улюблене аніме: "+t1+"\n"+
+"2. Коли почали дивитися: "+t2+"\n"+
+"3. Улюблений персонаж: "+t3+"\n"+
+"4. Чому подобається: "+t4+"\n"+
+"5. Рекомендації: "+t5;
+
+document.getElementById("resultText").value=result;
+
+alert("Дані перевірено!");
+
+}
+
+function sendMail(){
+
+let text=document.getElementById("resultText").value;
+
+if(text==""){
+alert("Немає даних для відправки!");
+return;
+}
+
+window.location.href="mailto:test@email.com?subject=Anime Survey&body="+encodeURIComponent(text);
+
+}
+
+</script>
+
+</body>
+</html>

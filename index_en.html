@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime World - EN</title>
+<script src="quotes.js"></script> 
+</head>
+
+<body bgcolor="#f0f8ff">
+
+<header bgcolor="#2c3e50">
+<h1 align="center"><font size="7" color="darkblue">🌸 Anime World 🌸</font></h1>
+<p align="center"><i><font size="4">The most popular anime in the world</font></i></p>
+</header>
+
+<div align="right" style="padding: 10px;">
+    <span>Select Language: </span>
+    <button onclick="changeLanguage('ua')">UA</button>
+    <button onclick="changeLanguage('en')">EN</button>
+</div>
+
+<nav align="center">
+    <a href="index_en.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Home</a> |
+    <a href="naruto.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Naruto</a> |
+    <a href="aot.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Attack on Titan</a> |
+    <a href="deathnote.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Death Note</a> |
+    <a href="genres.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Genres</a> |
+    <a href="contacts.html" onmouseover="linkHover(this)" onmouseout="linkOut(this)">Contacts</a>
+</nav>
+
+<section>
+
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+<div id="quoteBox" style="background: #eef; padding: 10px; border: 1px solid #ccc; margin-bottom: 10px;">
+    <b>Quote of the day:</b> <span id="randomQuote"></span>
+</div>
+
+<p>
+<b>Anime</b> — is <span style="color:purple;">Japanese animation</span> with a unique style.
+</p>
+
+<h2><font color="red">🔥 Top 3 Anime</font></h2>
+
+<ul>
+<li>Naruto</li>
+<li>Attack on Titan</li>
+<li>Death Note</li>
+</ul>
+
+<img src="https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg" 
+     width="200" 
+     id="animeImg"
+     style="cursor: pointer; transition: 0.3s;"
+     onmouseover="zoomIn(this)" 
+     onmouseout="zoomOut(this)">
+
+<br><br>
+
+<button onclick="showMessage()">Greeting</button>
+<button onclick="changeBackground()">Change Background</button>
+<button onclick="mathOperations()">Math Operations</button>
+
+<p id="date"></p>
+<p id="browserInfo"></p>
+
+<hr>
+<h2>📸 Select an anime to view the image</h2>
+
+<form id="animeForm">
+    <input type="radio" name="animeChoice" value="naruto" onclick="showSelectedImage()"> Naruto<br>
+    <input type="radio" name="animeChoice" value="aot" onclick="showSelectedImage()"> Attack on Titan<br>
+    <input type="radio" name="animeChoice" value="deathnote" onclick="showSelectedImage()"> Death Note<br>
+    <input type="radio" name="animeChoice" value="onepiece" onclick="showSelectedImage()"> One Piece<br>
+    <input type="radio" name="animeChoice" value="bleach" onclick="showSelectedImage()"> Bleach<br>
+</form>
+
+<div id="imageContainer" style="margin-top:20px; display:none; text-align: center;">
+    <img id="selectedImage" src="" width="200" height="300" style="border: 2px solid black;"><br><br>
+    <button onclick="zoomInSelected()">Zoom In</button>
+    <button onclick="zoomOutSelected()">Zoom Out</button>
+    <button onclick="backToForm()">Back to selection</button>
+</div>
+
+<hr>
+<h2>🔀 Navigation via select menu</h2>
+<form id="selectForm">
+    <select id="pageSelect" onchange="navigateToPage(this)">
+        <option value="">-- Select a page --</option>
+        <option value="index_en.html">Home</option>
+        <option value="naruto.html">Naruto</option>
+        <option value="aot.html">Attack on Titan</option>
+        <option value="deathnote.html">Death Note</option>
+        <option value="genres.html">Genres</option>
+        <option value="contacts.html">Contacts</option>
+    </select>
+</form>
+
+</div>
+
+</section>
+
+<footer align="center">
+<hr>
+<p>© 2026 Anime World | EN Version</p>
+</footer>
+
+<script>
+// 1) Browser Info
+function showBrowserInfo() {
+    document.getElementById("browserInfo").innerHTML = 
+        "<b>Your Browser:</b> " + navigator.userAgent;
+}
+
+// 2) Math Operations
+function mathOperations() {
+    let a = parseFloat(prompt("Enter the first number:", "10"));
+    let b = parseFloat(prompt("Enter the second number:", "5"));
+
+    if (isNaN(a) || isNaN(b)) {
+        alert("Please enter valid numbers!");
+        return;
+    }
+
+    // Output sum and diff via document (as required)
+    document.body.innerHTML = "<h2>Calculation Results</h2>" + 
+                               "<p>Sum: " + (a + b) + "</p>" +
+                               "<p>Difference: " + (a - b) + "</p>" +
+                               "<button onclick='location.reload()'>Back</button>";
+
+    // Output mul and div via alert
+    alert("Multiplication: " + (a * b));
+    alert("Division: " + (b !== 0 ? a / b : "cannot divide by zero!"));
+}
+
+// 7) Multilingual interface
+function changeLanguage(lang) {
+    if (lang === 'ua') {
+        window.location.href = "index.html";
+    } else if (lang === 'en') {
+        window.location.href = "index_en.html";
+    }
+}
+
+// 8) Random Quote
+window.onload = function() {
+    showBrowserInfo();
+    const today = new Date();
+    document.getElementById("date").innerHTML = "Today's Date: " + today.toLocaleDateString();
+    
+    if (typeof quotes !== 'undefined') {
+        const randomIdx = Math.floor(Math.random() * quotes.length);
+        document.getElementById("randomQuote").innerText = quotes[randomIdx];
+    }
+};
+
+function showMessage() { alert("Welcome to the Anime World! 🌸"); }
+
+function changeBackground() {
+    const colors = ["#f0f8ff", "#ffe4e1", "#e6e6fa", "#fffacd"];
+    document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+}
+
+function zoomIn(img) { img.style.transform = "scale(1.2)"; }
+function zoomOut(img) { img.style.transform = "scale(1)"; }
+
+function showSelectedImage() {
+    const radios = document.getElementsByName("animeChoice");
+    let val = "";
+    for (let r of radios) { if (r.checked) val = r.value; }
+
+    const images = {
+        "naruto": "https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg",
+        "aot": "https://upload.wikimedia.org/wikipedia/en/7/7a/Shingeki_no_Kyojin_cover.jpg",
+        "deathnote": "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg",
+        "onepiece": "https://upload.wikimedia.org/wikipedia/en/1/12/OnePieceVolume1Cover.jpg",
+        "bleach": "https://upload.wikimedia.org/wikipedia/en/4/44/Bleach_cover_01.jpg"
+    };
+
+    document.getElementById("selectedImage").src = images[val];
+    document.getElementById("imageContainer").style.display = "block";
+    document.getElementById("animeForm").style.display = "none";
+}
+
+function zoomInSelected() {
+    let img = document.getElementById("selectedImage");
+    img.width *= 1.2; img.height *= 1.2;
+}
+
+function zoomOutSelected() {
+    let img = document.getElementById("selectedImage");
+    img.width /= 1.2; img.height /= 1.2;
+}
+
+function backToForm() {
+    document.getElementById("imageContainer").style.display = "none";
+    document.getElementById("animeForm").style.display = "block";
+}
+
+function linkHover(link) { link.style.color = "red"; }
+function linkOut(link) { link.style.color = "blue"; }
+
+function navigateToPage(selectObj) {
+    if(selectObj.value) window.location.href = selectObj.value;
+}
+</script>
+
+</body>
+</html>
